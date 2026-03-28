@@ -3,190 +3,673 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus | Next-Gen Solutions</title>
-    <meta name="description" content="Experience the future of digital innovation. We build blazing fast, highly aesthetic, and scalable web experiences.">
+    <title>AIreels TG | AI Video Creation Community</title>
     <style>
         :root {
-            --primary: #8b5cf6;
-            --secondary: #3b82f6;
-            --accent: #ec4899;
-            --bg-dark: #0f172a;
-            --text-light: #f8fafc;
+            --bg: #f4efe7;
+            --surface: rgba(255, 250, 244, 0.82);
+            --surface-strong: #fffaf3;
+            --ink: #1d1b19;
+            --muted: #625a52;
+            --accent: #d84f2a;
+            --highlight: #1f6b5f;
+            --line: rgba(29, 27, 25, 0.08);
+            --shadow: 0 24px 60px rgba(63, 37, 20, 0.14);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
         }
 
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(216, 79, 42, 0.12), transparent 28%),
+                radial-gradient(circle at top right, rgba(31, 107, 95, 0.14), transparent 24%),
+                linear-gradient(180deg, #f8f2e9 0%, #f4efe7 42%, #efe7dc 100%);
             min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page-shell {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            padding: 24px 0 12px;
+        }
+
+        .topbar-inner {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            gap: 20px;
+            padding: 16px 20px;
+            background: rgba(255, 250, 244, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(93, 70, 51, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 12px 24px rgba(216, 79, 42, 0.22);
+            background: #fff;
+        }
+
+        .brand-copy h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-copy p {
+            margin: 2px 0 0;
+            font-family: Arial, sans-serif;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .nav-cta {
+            font-family: Arial, sans-serif;
+            text-decoration: none;
+            font-weight: 700;
+            background: var(--ink);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 999px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .hero {
+            padding: 28px 0 48px;
+        }
+
+        .hero-card {
             position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            background:
+                linear-gradient(135deg, rgba(24, 20, 17, 0.92), rgba(49, 28, 17, 0.88)),
+                url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+            color: #fff9f2;
+            box-shadow: var(--shadow);
         }
 
-        /* Animated Background Gradients */
-        .glow-circle {
+        .hero-card::before,
+        .hero-card::after {
+            content: "";
             position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            animation: float 10s infinite ease-in-out alternate;
-            z-index: 0;
+            border-radius: 999px;
+            filter: blur(8px);
+            opacity: 0.75;
         }
 
-        .glow-1 {
-            width: 400px;
-            height: 400px;
-            background: var(--primary);
-            top: -100px;
-            left: -100px;
+        .hero-card::before {
+            width: 280px;
+            height: 280px;
+            background: rgba(216, 79, 42, 0.22);
+            top: -60px;
+            right: -40px;
         }
 
-        .glow-2 {
-            width: 300px;
-            height: 300px;
-            background: var(--secondary);
-            bottom: -50px;
-            right: -50px;
-            animation-delay: -5s;
+        .hero-card::after {
+            width: 240px;
+            height: 240px;
+            background: rgba(31, 107, 95, 0.22);
+            bottom: -80px;
+            left: -60px;
         }
 
-        .glow-3 {
-            width: 200px;
-            height: 200px;
-            background: var(--accent);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation-duration: 15s;
-        }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, -50px) scale(1.1); }
-        }
-
-        /* Glassmorphism Container */
-        .container {
+        .hero-grid {
             position: relative;
             z-index: 1;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
-            padding: 3rem 4rem;
-            text-align: center;
-            max-width: 600px;
-            width: 90%;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            animation: slideUp 1s ease-out;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            align-items: center;
+            padding: 72px 56px;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .logo {
-            width: 120px;
-            height: 120px;
-            margin-bottom: 2rem;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease;
-            object-fit: cover;
-        }
-
-        .logo:hover {
-            transform: scale(1.05) rotate(2deg);
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #c084fc, #60a5fa, #f472b6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -2px;
-        }
-
-        p {
-            font-size: 1.15rem;
-            line-height: default;
-            color: #94a3b8;
-            margin-bottom: 2.5rem;
-        }
-
-        .btn {
+        .eyebrow {
             display: inline-block;
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            margin: 0;
+            font-size: clamp(2.8rem, 6vw, 5.4rem);
+            line-height: 0.95;
+            max-width: 10ch;
+        }
+
+        .hero p {
+            margin: 22px 0 0;
+            max-width: 58ch;
+            font-family: Arial, sans-serif;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            color: rgba(255, 249, 242, 0.82);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            font-family: Arial, sans-serif;
             text-decoration: none;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-            position: relative;
-            overflow: hidden;
+            font-weight: 700;
+            padding: 15px 22px;
+            border-radius: 999px;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
 
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-            border-radius: 50px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #f08a43);
+            color: #fff;
+            box-shadow: 0 16px 28px rgba(216, 79, 42, 0.28);
         }
 
-        .btn:hover {
+        .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
-        }
-        
-        .btn:hover::after {
-            opacity: 1;
         }
 
-        /* Subtle animated border */
-        .container::before {
-            content: '';
-            position: absolute;
-            top: -1px; left: -1px; right: -1px; bottom: -1px;
-            border-radius: 25px;
-            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
-            z-index: -1;
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff9f2;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .hero-panel {
+            background: rgba(255, 250, 244, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-panel h3 {
+            margin: 0 0 14px;
+            font-size: 1.25rem;
+        }
+
+        .hero-panel ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .hero-panel li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 249, 242, 0.88);
+        }
+
+        .hero-panel li:last-child {
+            border-bottom: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: -28px auto 0;
+            position: relative;
+            z-index: 2;
+            width: min(960px, calc(100% - 40px));
+        }
+
+        .stat-card {
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 14px 32px rgba(77, 54, 35, 0.08);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.9rem;
+            margin-bottom: 6px;
+        }
+
+        .stat-card span {
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .section {
+            padding: 84px 0;
+        }
+
+        .section-head {
+            max-width: 700px;
+            margin-bottom: 32px;
+        }
+
+        .section-head span {
+            font-family: Arial, sans-serif;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--highlight);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .section-head h3 {
+            margin: 12px 0 10px;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.02;
+        }
+
+        .section-head p {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 16px 34px rgba(87, 60, 37, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(87, 60, 37, 0.12);
+        }
+
+        .feature-tag {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 18px;
+        }
+
+        .tone-1 { background: #d84f2a; }
+        .tone-2 { background: #1f6b5f; }
+        .tone-3 { background: #aa6a15; }
+        .tone-4 { background: #3d5a96; }
+
+        .feature-card h4 {
+            margin: 0 0 10px;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .showcase {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 26px;
+            align-items: stretch;
+        }
+
+        .showcase-card,
+        .community-card {
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(75, 52, 31, 0.1);
+        }
+
+        .showcase-card {
+            background:
+                linear-gradient(180deg, rgba(16, 16, 16, 0.2), rgba(16, 16, 16, 0.78)),
+                url("https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+            min-height: 420px;
+            display: flex;
+            align-items: end;
+            padding: 28px;
+            color: #fff;
+        }
+
+        .showcase-card h4 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+            max-width: 11ch;
+        }
+
+        .showcase-card p {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            max-width: 48ch;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .community-card {
+            background: linear-gradient(180deg, #fffaf3 0%, #f2e8da 100%);
+            padding: 32px;
+            border: 1px solid var(--line);
+        }
+
+        .community-card h4 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .community-card p {
+            margin: 14px 0 24px;
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .community-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+            font-family: Arial, sans-serif;
+        }
+
+        .community-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .community-list li:last-child {
+            border-bottom: none;
+        }
+
+        .footer {
+            padding: 0 0 40px;
+        }
+
+        .footer-card {
+            background: #1d1b19;
+            color: #f7efe6;
+            border-radius: 28px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .footer-card p {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: rgba(247, 239, 230, 0.74);
+        }
+
+        .footer-card a {
+            color: #fff;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid,
+            .showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-grid {
+                padding: 56px 32px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                width: min(560px, calc(100% - 32px));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .topbar-inner,
+            .footer-card {
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 28px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-grid {
+                padding: 40px 22px;
+            }
+
+            .hero h2 {
+                max-width: none;
+            }
+
+            .nav-cta,
+            .btn-primary,
+            .btn-secondary {
+                text-align: center;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .brand-copy {
+                text-align: center;
+            }
         }
     </style>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="glow-circle glow-1"></div>
-    <div class="glow-circle glow-2"></div>
-    <div class="glow-circle glow-3"></div>
+    <header class="topbar">
+        <div class="page-shell">
+            <div class="topbar-inner">
+                <div class="brand">
+                    <img src="logo.png" alt="AIreels TG logo" class="brand-logo">
+                    <div class="brand-copy">
+                        <h1>AIreels TG</h1>
+                        <p>AI-powered video creativity for modern storytellers</p>
+                    </div>
+                </div>
+                <a class="nav-cta" href="https://www.facebook.com/Srinivas356" target="_blank" rel="noopener noreferrer">
+                    Join on Facebook
+                </a>
+            </div>
+        </div>
+    </header>
 
-    <main class="container">
-        <img src="logo.png" alt="Nexus AI Logo" class="logo">
-        <h1>Nexus.</h1>
-        <p>Experience the future of digital innovation. We build blazing fast, highly aesthetic, and scalable web experiences designed to propel your business forward.</p>
-        <a href="#" class="btn">Deploy Now</a>
+    <main>
+        <section class="hero">
+            <div class="page-shell">
+                <div class="hero-card">
+                    <div class="hero-grid">
+                        <div>
+                            <span class="eyebrow">Create. Share. Grow.</span>
+                            <h2>Turn ideas into scroll-stopping AI videos.</h2>
+                            <p>
+                                AIreels TG helps creators, marketers, and curious builders turn simple concepts into cinematic social content. Learn faster, create smarter, and grow with a community built around AI-powered storytelling.
+                            </p>
+                            <div class="hero-actions">
+                                <a class="btn-primary" href="https://www.facebook.com/Srinivas356" target="_blank" rel="noopener noreferrer">
+                                    Join Our Facebook Community
+                                </a>
+                                <a class="btn-secondary" href="#features">
+                                    Explore Features
+                                </a>
+                            </div>
+                        </div>
+
+                        <aside class="hero-panel">
+                            <h3>What members love</h3>
+                            <ul>
+                                <li>Quick inspiration for reels, shorts, and promo videos</li>
+                                <li>Creative prompts, workflows, and AI video ideas</li>
+                                <li>Support from other creators building with AI</li>
+                                <li>Practical tips to make content look more professional</li>
+                            </ul>
+                        </aside>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <strong>Fast</strong>
+                        <span>Go from concept to visual story in a fraction of the usual time.</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Bold</strong>
+                        <span>Design content that feels cinematic, modern, and made to perform.</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Social</strong>
+                        <span>Learn inside a community focused on sharing wins, ideas, and support.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="page-shell">
+                <div class="section-head">
+                    <span>Why AIreels TG</span>
+                    <h3>A landing page with more energy, clarity, and trust.</h3>
+                    <p>
+                        This version feels more premium and creator-focused. It replaces the basic template look with a stronger brand mood, richer contrast, and sections that are easier to scan on both desktop and mobile.
+                    </p>
+                </div>
+
+                <div class="features">
+                    <article class="feature-card">
+                        <div class="feature-tag tone-1">01</div>
+                        <h4>Effortless Creation</h4>
+                        <p>Turn text, images, and ideas into compelling video concepts without needing advanced editing skills.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag tone-2">02</div>
+                        <h4>Stronger Visual Identity</h4>
+                        <p>Use AI-inspired workflows and stylish presentation to create content that feels memorable instead of generic.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag tone-3">03</div>
+                        <h4>Better Engagement</h4>
+                        <p>Build short-form content designed to catch attention quickly and keep viewers interested longer.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag tone-4">04</div>
+                        <h4>Community Momentum</h4>
+                        <p>Stay connected with creators sharing prompts, lessons, experiments, and practical wins inside your Facebook group.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="page-shell">
+                <div class="showcase">
+                    <article class="showcase-card">
+                        <div>
+                            <h4>Build video ideas that feel cinematic, not ordinary.</h4>
+                            <p>
+                                From hooks and visuals to storytelling structure, AIreels TG is positioned as a creative launchpad for people who want better content with less friction.
+                            </p>
+                        </div>
+                    </article>
+
+                    <aside class="community-card">
+                        <h4>Join the creator circle</h4>
+                        <p>
+                            Your Facebook page is the main conversion point, so this layout gives that action more emphasis while still explaining the value clearly.
+                        </p>
+                        <ul class="community-list">
+                            <li>Discover AI video ideas and content inspiration</li>
+                            <li>Connect with other creators exploring new tools</li>
+                            <li>Learn practical workflows you can apply right away</li>
+                        </ul>
+                        <a class="btn-primary" href="https://www.facebook.com/Srinivas356" target="_blank" rel="noopener noreferrer">
+                            Visit Facebook Page
+                        </a>
+                    </aside>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="footer">
+        <div class="page-shell">
+            <div class="footer-card">
+                <div>
+                    <strong>AIreels TG</strong>
+                    <p>Helping creators turn imagination into AI-powered video storytelling.</p>
+                </div>
+                <a href="https://www.facebook.com/Srinivas356" target="_blank" rel="noopener noreferrer">Connect on Facebook</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
